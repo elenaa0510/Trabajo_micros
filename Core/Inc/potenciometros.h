@@ -10,7 +10,7 @@
 
 #include "main.h"
 
-int POT_MapearValor(uint32_t valor_adc);
+int POT_MapearValor(uint32_t valor_adc,uint32_t valor_minimo, uint32_t valor_maximo);
 void POT_ObtenerValores(ADC_HandleTypeDef *hadc, int *array_destino, int cantidad);
 
 //ELENA LO QUE DEVULEVE EL POT GUARDALO EN LA VARIABLE JUGADOR ES UN ARRAY DECLARADO EN CLAVE.H
