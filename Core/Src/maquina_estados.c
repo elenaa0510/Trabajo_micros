@@ -1,5 +1,5 @@
 /*
- * maquina_estados.cpp
+ * maquina_estados.c
  *
  *  Created on: 18 nov 2026
  *      Author: silvi
@@ -18,13 +18,13 @@ volatile uint8_t flag_boton_start = 0;
 volatile uint8_t flag_boton_onoff = 0;
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
-    if (GPIO_Pin == BTN_VALIDAR_Pin) {
+    if (GPIO_Pin == GPIO_PIN_4) {
         flag_boton_validar = true;
     }
-    else if (GPIO_Pin == BTN_START_Pin) {
+    else if (GPIO_Pin == GPIO_PIN_5) {
         flag_boton_start = true;
     }
-    else if (GPIO_Pin == BTN_ONOFF_Pin) {
+    else if (GPIO_Pin == GPIO_PIN_6) {
             flag_boton_onoff = true;
         }
 }
@@ -119,6 +119,7 @@ void actualizar_estados(void) {
 
       case ESTADO_VALIDAR:
     	  //jugador leido por los pot
+
           if (validar_clave(clave,jugador)){
         	  finalizar_partida();
               estado_actual=ESTADO_RANKING;

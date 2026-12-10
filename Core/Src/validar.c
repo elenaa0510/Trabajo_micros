@@ -1,5 +1,5 @@
 /*
- * validar.cpp
+ * validar.c
  *
  *  Created on: 18 nov 2026
  *      Author: silvi

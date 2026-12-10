@@ -77,12 +77,6 @@ void Error_Handler(void);
 #define POT_4_GPIO_Port GPIOC
 #define ZUMBADOR_PASIVO_Pin GPIO_PIN_6
 #define ZUMBADOR_PASIVO_GPIO_Port GPIOA
-#define BTN_VALIDAR_Pin GPIO_PIN_4
-#define BTN_VALIDAR_GPIO_Port GPIOC
-#define BTN_START_Pin GPIO_PIN_5
-#define BTN_START_GPIO_Port GPIOC
-#define BTN_ONOFF_Pin GPIO_PIN_0
-#define BTN_ONOFF_GPIO_Port GPIOB
 #define LED3_ROJO_Pin GPIO_PIN_7
 #define LED3_ROJO_GPIO_Port GPIOE
 #define LED3_VERDE_Pin GPIO_PIN_8
