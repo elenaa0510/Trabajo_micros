@@ -39,7 +39,7 @@ int POT_MapearValor(uint32_t valor_adc,uint32_t valor_minimo, uint32_t valor_max
 
 }
 
-void POT_ObtenerValores(ADC_HandleTypeDef *hadc, int *array_destino, int cantidad) {
+void POT_ObtenerValores(ADC_HandleTypeDef *hadc, uint8_t *array_destino, int cantidad) {
     ADC_ChannelConfTypeDef sConfig = {0};
 
     for (int i = 0; i < cantidad; i++) {
@@ -54,7 +54,7 @@ void POT_ObtenerValores(ADC_HandleTypeDef *hadc, int *array_destino, int cantida
         // Si tarda más de 2 milisegundos, salimos sin bloquear la placa
         if (HAL_ADC_PollForConversion(hadc, 2) == HAL_OK) {
             uint32_t valor_bruto = HAL_ADC_GetValue(hadc);
-            array_destino[i] = POT_MapearValor(valor_bruto, min_adc[i], max_adc[i]);
+            array_destino[i] = (uint8_t)POT_MapearValor(valor_bruto, min_adc[i], max_adc[i]);
         } else {
             array_destino[i] = 0;
         }

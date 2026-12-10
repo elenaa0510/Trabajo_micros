@@ -6,6 +6,7 @@
  */
 
 #include <stdbool.h>
+#include <stdlib.h> // Necesario para srand()
 #include "maquina_estados.h"
 #include "main.h"
 #include "validar.h"
@@ -16,6 +17,8 @@
 volatile uint8_t flag_boton_validar = 0;
 volatile uint8_t flag_boton_start = 0;
 volatile uint8_t flag_boton_onoff = 0;
+
+extern uint8_t digitos_display[4];
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     if (GPIO_Pin == GPIO_PIN_4) {
@@ -44,10 +47,14 @@ typedef enum {
 
 static EstadoJuego estado_actual = ESTADO_APAGADO;
 static uint32_t n_intentos = 0;
-
+static bool semilla_inicializada = false;
 
 //FUNCIONES DE CORDINACION
 void iniciar_partida(void){
+	if (!semilla_inicializada) {
+	        srand(HAL_GetTick());
+	        semilla_inicializada = true;
+	}
 	apagar_leds();//apaga leds al iniciar una partida por si se quedaron encendidos
 	n_intentos=0;
 	iniciar_tiempo();
@@ -119,7 +126,7 @@ void actualizar_estados(void) {
 
       case ESTADO_VALIDAR:
     	  //jugador leido por los pot
-
+    	  memcpy(jugador, digitos_display, sizeof(jugador));
           if (validar_clave(clave,jugador)){
         	  finalizar_partida();
               estado_actual=ESTADO_RANKING;

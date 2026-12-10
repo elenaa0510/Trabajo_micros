@@ -11,6 +11,6 @@
 #include "main.h"
 
 int POT_MapearValor(uint32_t valor_adc,uint32_t valor_minimo, uint32_t valor_maximo);
-void POT_ObtenerValores(ADC_HandleTypeDef *hadc, int *array_destino, int cantidad);
+void POT_ObtenerValores(ADC_HandleTypeDef *hadc, uint8_t *array_destino, int cantidad);
 
 #endif /* INC_POTENCIOMETROS_H_ */
