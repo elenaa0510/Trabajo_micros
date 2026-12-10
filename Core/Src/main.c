@@ -243,9 +243,9 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOE, LED1_VERDE_Pin|LED1_AZUL_Pin|LED2_ROJO_Pin|LED2_VERDE_Pin
-                          |LED2_AZUL_Pin|LED3_ROJO_Pin|LED3_VERDE_Pin|LED3_AZUL_Pin
-                          |LED4_ROJO_Pin|LED4_VERDE_Pin|LED4_AZUL_Pin|LED1_ROJO_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOE, LED2_ROJO_Pin|LED2_VERDE_Pin|LED2_AZUL_Pin|LED3_ROJO_Pin
+                          |LED3_VERDE_Pin|LED3_AZUL_Pin|LED4_ROJO_Pin|LED4_VERDE_Pin
+                          |LED4_AZUL_Pin|LED1_ROJO_Pin|LED1_VERDE_Pin|LED1_AZUL_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(ZUMBADOR_PASIVO_GPIO_Port, ZUMBADOR_PASIVO_Pin, GPIO_PIN_RESET);
@@ -253,12 +253,12 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, TM_DIO_Pin|TM_CLK_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : LED1_VERDE_Pin LED1_AZUL_Pin LED2_ROJO_Pin LED2_VERDE_Pin
-                           LED2_AZUL_Pin LED3_ROJO_Pin LED3_VERDE_Pin LED3_AZUL_Pin
-                           LED4_ROJO_Pin LED4_VERDE_Pin LED4_AZUL_Pin LED1_ROJO_Pin */
-  GPIO_InitStruct.Pin = LED1_VERDE_Pin|LED1_AZUL_Pin|LED2_ROJO_Pin|LED2_VERDE_Pin
-                          |LED2_AZUL_Pin|LED3_ROJO_Pin|LED3_VERDE_Pin|LED3_AZUL_Pin
-                          |LED4_ROJO_Pin|LED4_VERDE_Pin|LED4_AZUL_Pin|LED1_ROJO_Pin;
+  /*Configure GPIO pins : LED2_ROJO_Pin LED2_VERDE_Pin LED2_AZUL_Pin LED3_ROJO_Pin
+                           LED3_VERDE_Pin LED3_AZUL_Pin LED4_ROJO_Pin LED4_VERDE_Pin
+                           LED4_AZUL_Pin LED1_ROJO_Pin LED1_VERDE_Pin LED1_AZUL_Pin */
+  GPIO_InitStruct.Pin = LED2_ROJO_Pin|LED2_VERDE_Pin|LED2_AZUL_Pin|LED3_ROJO_Pin
+                          |LED3_VERDE_Pin|LED3_AZUL_Pin|LED4_ROJO_Pin|LED4_VERDE_Pin
+                          |LED4_AZUL_Pin|LED1_ROJO_Pin|LED1_VERDE_Pin|LED1_AZUL_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

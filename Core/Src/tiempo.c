@@ -29,7 +29,6 @@ uint8_t tiempo_agotado(void){
 		return 0;
 }
 
-uint32_t tiempo_final(void){
+void tiempo_final(void){
 	tiempo_ganar =tiempo_empleado();
-	return tiempo_ganar;
 }

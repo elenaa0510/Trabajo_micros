@@ -15,7 +15,7 @@
 void iniciar_tiempo(void);
 uint32_t tiempo_empleado(void);
 uint8_t tiempo_agotado(void);
-uint32_t tiempo_final(void);
+void tiempo_final(void);
 
 
 #endif /* INC_TIEMPO_H_ */

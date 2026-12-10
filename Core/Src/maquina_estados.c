@@ -91,6 +91,8 @@ void iniciar_partida(void){
 	        srand(HAL_GetTick());
 	        semilla_inicializada = true;
 	}
+	flag_boton_start=0;
+	flag_boton_validar=0;
 	apagar_leds();//apaga leds al iniciar una partida por si se quedaron encendidos
 	n_intentos=0;
 	iniciar_tiempo();
