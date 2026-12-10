@@ -2,7 +2,7 @@
  * maquina_estados.h
  *
  *  Created on: 18 nov 2026
- *      Author: silvi
+ *      Author: silvia
  */
 
 #ifndef INC_MAQUINA_ESTADOS_H_

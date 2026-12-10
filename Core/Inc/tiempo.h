@@ -2,7 +2,7 @@
  * tiempo.h
  *
  *  Created on: 21 nov 2026
- *      Author: silvi
+ *      Author: silvia
  */
 
 #ifndef INC_TIEMPO_H_

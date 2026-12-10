@@ -2,7 +2,7 @@
  * clave.h
  *
  *  Created on: 18 nov 2026
- *      Author: silvi
+ *      Author: silvia
  */
 
 #ifndef INC_CLAVE_H_
@@ -13,6 +13,7 @@
 extern uint8_t clave[4];
 extern uint8_t jugador[4];
 
+uint8_t validar_clave(uint8_t clave_correcta[4],uint8_t usuario[4]);
 void generar_clave(uint8_t clave[4]);
 
 

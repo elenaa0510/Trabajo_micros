@@ -2,7 +2,7 @@
  * tiempo.c
  *
  *  Created on: 21 nov 2026
- *      Author: silvi
+ *      Author: silvia
  */
 
 #include "tiempo.h"

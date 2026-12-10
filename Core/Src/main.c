@@ -48,7 +48,7 @@ ADC_HandleTypeDef hadc1;
 
 /* USER CODE BEGIN PV */
 	#define NUM_POT 4
-	int valores_actuales[NUM_POT];
+	uint8_t valores_actuales[NUM_POT];
 	uint8_t digitos_display[4]={0,0,0,0};
 /* USER CODE END PV */
 
@@ -274,7 +274,7 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pins : PC4 PC5 PC6 */
   GPIO_InitStruct.Pin = GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
   /*Configure GPIO pins : TM_DIO_Pin TM_CLK_Pin */

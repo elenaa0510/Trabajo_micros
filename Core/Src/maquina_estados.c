@@ -2,34 +2,70 @@
  * maquina_estados.c
  *
  *  Created on: 18 nov 2026
- *      Author: silvi
+ *      Author: silvia
  */
 
 #include <stdbool.h>
 #include <stdlib.h> // Necesario para srand()
+#include <string.h>
 #include "maquina_estados.h"
 #include "main.h"
-#include "validar.h"
+#include "clave.h"
 #include "tiempo.h"
 #include "ledRGB.h"
+
+extern uint8_t digitos_display[4];
 
 //DE MOMENTO SOLO CON INTERRUPCIONES LOS BOTONES
 volatile uint8_t flag_boton_validar = 0;
 volatile uint8_t flag_boton_start = 0;
 volatile uint8_t flag_boton_onoff = 0;
 
-extern uint8_t digitos_display[4];
+//VARIABLES DE COMPROBACION pr si se pulsan varios botones a la vez no perder la cuenta
+static uint32_t ultimo_tick_validar = 0;
+static uint32_t ultimo_tick_start = 0;
+static uint32_t ultimo_tick_onoff = 0;
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+
+	uint32_t t_actual = HAL_GetTick();
+
     if (GPIO_Pin == GPIO_PIN_4) {
-        flag_boton_validar = true;
+
+      //ANTIRREBOTES
+        if ((t_actual - ultimo_tick_validar) >= 50U)
+            {
+              if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_4) == GPIO_PIN_SET)
+              {
+                ultimo_tick_validar = t_actual;
+                flag_boton_validar = true;
+              }
+            }
     }
     else if (GPIO_Pin == GPIO_PIN_5) {
-        flag_boton_start = true;
+
+        //ANTIRREBOTES
+            if ((t_actual - ultimo_tick_start) >= 50U)
+            {
+            	if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_5) == GPIO_PIN_SET)
+                {
+                  ultimo_tick_start = t_actual;
+                  flag_boton_start = true;
+                 }
+             }
     }
     else if (GPIO_Pin == GPIO_PIN_6) {
-            flag_boton_onoff = true;
-        }
+
+            //ANTIRREBOTES
+             if ((t_actual - ultimo_tick_onoff) >= 50U)
+              {
+               if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_6) == GPIO_PIN_SET)
+                {
+                  ultimo_tick_onoff = t_actual;
+                  flag_boton_onoff = true;
+                 }
+              }
+    }
 }
 
 
