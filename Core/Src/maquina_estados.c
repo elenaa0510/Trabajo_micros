@@ -124,6 +124,7 @@ void actualizar_estados(void) {
 	    	    else
 	    	    {
 	    	    	estado_actual= ESTADO_APAGADO;
+	    	    	apagar_leds();
 	    	    	flag_boton_validar = false;
 	    	    	flag_boton_start = false;
 	    	    }
@@ -150,6 +151,7 @@ void actualizar_estados(void) {
 
       case ESTADO_JUGANDO:
           if (tiempo_agotado()) {
+        	 apagar_leds();
              estado_actual=ESTADO_DERROTA;
              flag_boton_validar=false;
           }

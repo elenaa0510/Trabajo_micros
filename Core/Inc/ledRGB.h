@@ -7,7 +7,7 @@
 
 #ifndef INC_LEDRGB_H_
 #define INC_LEDRGB_H_
-
+#include <stdint.h>
 
 //funicones individuales para enceder cada led
 void color_correcto(uint8_t num_led);
@@ -16,7 +16,7 @@ void color_templado(uint8_t num_led);
 void color_frio(uint8_t num_led);
 
 //funcion para el funcionamineto de los 4 leds
-void logica_frio_caliente(const char correcto[4], const char usuario[4]);
+void logica_frio_caliente(const uint8_t correcto[4], const uint8_t usuario[4]);
 
 
 //funcion para apagarlos

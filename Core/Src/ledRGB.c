@@ -143,7 +143,7 @@ void color_frio(uint8_t num_led)
 }
 
 
-void logica_frio_caliente(const char correcto[4], const char usuario[4])
+void logica_frio_caliente(const uint8_t correcto[4], const uint8_t usuario[4])
 {
 	for (int i=0;i<4;i++)
 	{

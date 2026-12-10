@@ -111,7 +111,7 @@ int main(void)
 		  //Lee los 4 potenciometros
 		  	POT_ObtenerValores(&hadc1, valores_actuales,NUM_POT);
 		  	for(int i =0; i < NUM_POT; i++){
-		  		if (valores_actuales[i] < 0) valores_actuales[i] = 0;
+		  		//if (valores_actuales[i] < 0) valores_actuales[i] = 0;
 				if (valores_actuales[i] > 9) valores_actuales[i] = 9;
 				digitos_display[i] = (uint8_t)valores_actuales[i];
 		  	}
