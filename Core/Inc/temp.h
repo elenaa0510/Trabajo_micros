@@ -5,8 +5,8 @@
  *      Author: silvia
  */
 
-#ifndef INC_TIEMPO_H_
-#define INC_TIEMPO_H_
+#ifndef INC_TEMP_H_
+#define INC_TEMP_H_
 
 #include <stdint.h>
 
@@ -16,6 +16,7 @@ void iniciar_tiempo(void);
 uint32_t tiempo_empleado(void);
 uint8_t tiempo_agotado(void);
 void tiempo_final(void);
+uint32_t obtener_tiempo_final(void);
 
 
-#endif /* INC_TIEMPO_H_ */
+#endif /* INC_TEMP_H_ */

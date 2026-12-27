@@ -8,15 +8,15 @@
 #include <stdbool.h>
 #include <stdlib.h> // Necesario para srand()
 #include <string.h>
+#include <temp.h>
 #include "maquina_estados.h"
 #include "main.h"
 #include "clave.h"
-#include "tiempo.h"
 #include "ledRGB.h"
 
 extern uint8_t digitos_display[4];
 
-//DE MOMENTO SOLO CON INTERRUPCIONES LOS BOTONES
+//INTERRUPCIONES BOTONES
 volatile uint8_t flag_boton_validar = 0;
 volatile uint8_t flag_boton_start = 0;
 volatile uint8_t flag_boton_onoff = 0;
@@ -109,7 +109,7 @@ void finalizar_partida(void){
 }
 
 void escribir_ranking(void){ //SIN HACER
-
+	uint32_t tiempo = obtener_tiempo_final();  //para obtener el tiempo final y poder guardarlo en  el ranking
 }
 
 
@@ -126,6 +126,7 @@ void actualizar_estados(void) {
 	    	    else
 	    	    {
 	    	    	estado_actual= ESTADO_APAGADO;
+	    	    	tiempo_final(); //detiene contador y se gurada el tiempo
 	    	    	apagar_leds();
 	    	    	flag_boton_validar = false;
 	    	    	flag_boton_start = false;
@@ -153,6 +154,7 @@ void actualizar_estados(void) {
 
       case ESTADO_JUGANDO:
           if (tiempo_agotado()) {
+        	 tiempo_final();
         	 apagar_leds();
              estado_actual=ESTADO_DERROTA;
              flag_boton_validar=false;
