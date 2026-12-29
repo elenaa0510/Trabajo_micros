@@ -102,12 +102,11 @@ void TM1637_Crono_MostrarDigitos(const uint8_t digitos[4], uint8_t dos_puntos) {
     escribir_byte(0xC0); // Empieza en el primer dígito (posición 0)
     for (int i = 0; i < 4; i++) {
         uint8_t val = digitos[i];
-        uint8_t seg = TABLA_DIGITOS[val];
         if (val > 9) {
             val = 9; // Evita leer fuera de TABLA_DIGITOS
         }
-        escribir_byte(TABLA_DIGITOS[val]);
-        if (i == 0 && dos_puntos) {
+        uint8_t seg = TABLA_DIGITOS[val];
+        if (i == 1 && dos_puntos) {
 			seg |= 0x80; // enciende los dos puntos centrales
 		}
         escribir_byte(seg);

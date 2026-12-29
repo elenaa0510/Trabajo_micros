@@ -115,6 +115,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   TM1637_Init(5);//enciende el display con intensidad 5
   TM1637_Crono_Init(5);
+  HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -137,14 +138,12 @@ int main(void)
 		  	static uint32_t ultimo_seg_mostrado = 0xFFFFFFFFU;
 			uint32_t restante = tiempo_restante_ms();
 			uint32_t seg_actual = restante / 1000U;
-			uint8_t prueba[4] = {1, 2, 3, 4};
-			TM1637_Crono_MostrarDigitos(prueba, 1);
-			/*if (seg_actual != ultimo_seg_mostrado)
+			if (seg_actual != ultimo_seg_mostrado)
 			{
 				ultimo_seg_mostrado = seg_actual;
-				//formatear_mmss(restante, digitos_tiempo);
-				TM1637_Crono_MostrarDigitos(digitos_tiempo, 1); // usa el nombre exacto de display_crono.h
-			}*/
+				formatear_mmss(restante, digitos_tiempo);
+				TM1637_Crono_MostrarDigitos(digitos_tiempo, 1U);
+			}
 	  }
     /* USER CODE END WHILE */
 
