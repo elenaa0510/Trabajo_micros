@@ -57,10 +57,10 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define LED2_ROJO_Pin GPIO_PIN_4
-#define LED2_ROJO_GPIO_Port GPIOE
-#define LED2_VERDE_Pin GPIO_PIN_5
+#define LED2_VERDE_Pin GPIO_PIN_2
 #define LED2_VERDE_GPIO_Port GPIOE
+#define LED2_ROJO_Pin GPIO_PIN_3
+#define LED2_ROJO_GPIO_Port GPIOE
 #define LED2_AZUL_Pin GPIO_PIN_6
 #define LED2_AZUL_GPIO_Port GPIOE
 #define POT_1_Pin GPIO_PIN_0
@@ -95,6 +95,10 @@ void Error_Handler(void);
 #define TM_DIO_GPIO_Port GPIOB
 #define TM_CLK_Pin GPIO_PIN_7
 #define TM_CLK_GPIO_Port GPIOB
+#define TM_DIO_CRONO_Pin GPIO_PIN_8
+#define TM_DIO_CRONO_GPIO_Port GPIOB
+#define TM_CLK_CRONO_Pin GPIO_PIN_9
+#define TM_CLK_CRONO_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

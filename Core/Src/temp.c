@@ -56,3 +56,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
         }
     }
 }
+uint32_t tiempo_restante_ms(void) // <--- TU AÑADIDO
+{
+    // Si partida_activa == 1 baja; al ganar (partida_activa == 0) se queda en tiempo_ganar
+    uint32_t t = partida_activa ? tiempo_transcurrido : tiempo_ganar;
+    return (t >= TIEMPO_MAX) ? 0U : (TIEMPO_MAX - t);
+}

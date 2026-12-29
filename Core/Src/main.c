@@ -25,7 +25,8 @@
 #include "potenciometros.h"
 #include "maquina_estados.h"
 #include "display_pot.h"
-
+#include "display_crono.h"
+#include "temp.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -52,6 +53,7 @@ TIM_HandleTypeDef htim2;
 	#define NUM_POT 4
 	uint8_t valores_actuales[NUM_POT];
 	uint8_t digitos_display[4]={0,0,0,0};
+	uint8_t digitos_tiempo[4]={0,0,0,0};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -65,7 +67,18 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static void formatear_mmss(uint32_t ms, uint8_t out[4])
+{
+    uint32_t total_seg = ms / 1000U; // usa (ms + 999U)/1000U solo si quieres redondear hacia arriba
+    uint32_t min = total_seg / 60U;
+    uint32_t seg = total_seg % 60U;
+    if (min > 99U) min = 99U;
 
+    out[0] = (uint8_t)(min / 10U);
+    out[1] = (uint8_t)(min % 10U);
+    out[2] = (uint8_t)(seg / 10U);
+    out[3] = (uint8_t)(seg % 10U);
+}
 /* USER CODE END 0 */
 
 /**
@@ -99,11 +112,9 @@ int main(void)
   MX_GPIO_Init();
   MX_ADC1_Init();
   MX_TIM2_Init();
-
-  HAL_TIM_Base_Start_IT(&htim2); //TIM2 con interrupciones
-
   /* USER CODE BEGIN 2 */
   TM1637_Init(5);//enciende el display con intensidad 5
+  TM1637_Crono_Init(5);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -123,7 +134,17 @@ int main(void)
 				digitos_display[i] = (uint8_t)valores_actuales[i];
 		  	}
 		  	TM1637_MostrarDigitos(digitos_display);
-
+		  	static uint32_t ultimo_seg_mostrado = 0xFFFFFFFFU;
+			uint32_t restante = tiempo_restante_ms();
+			uint32_t seg_actual = restante / 1000U;
+			uint8_t prueba[4] = {1, 2, 3, 4};
+			TM1637_Crono_MostrarDigitos(prueba, 1);
+			/*if (seg_actual != ultimo_seg_mostrado)
+			{
+				ultimo_seg_mostrado = seg_actual;
+				//formatear_mmss(restante, digitos_tiempo);
+				TM1637_Crono_MostrarDigitos(digitos_tiempo, 1); // usa el nombre exacto de display_crono.h
+			}*/
 	  }
     /* USER CODE END WHILE */
 
@@ -295,7 +316,7 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOE, LED2_ROJO_Pin|LED2_VERDE_Pin|LED2_AZUL_Pin|LED3_ROJO_Pin
+  HAL_GPIO_WritePin(GPIOE, LED2_VERDE_Pin|LED2_ROJO_Pin|LED2_AZUL_Pin|LED3_ROJO_Pin
                           |LED3_VERDE_Pin|LED3_AZUL_Pin|LED4_ROJO_Pin|LED4_VERDE_Pin
                           |LED4_AZUL_Pin|LED1_ROJO_Pin|LED1_VERDE_Pin|LED1_AZUL_Pin, GPIO_PIN_RESET);
 
@@ -303,12 +324,12 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(ZUMBADOR_PASIVO_GPIO_Port, ZUMBADOR_PASIVO_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, TM_DIO_Pin|TM_CLK_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, TM_DIO_Pin|TM_CLK_Pin|TM_DIO_CRONO_Pin|TM_CLK_CRONO_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : LED2_ROJO_Pin LED2_VERDE_Pin LED2_AZUL_Pin LED3_ROJO_Pin
+  /*Configure GPIO pins : LED2_VERDE_Pin LED2_ROJO_Pin LED2_AZUL_Pin LED3_ROJO_Pin
                            LED3_VERDE_Pin LED3_AZUL_Pin LED4_ROJO_Pin LED4_VERDE_Pin
                            LED4_AZUL_Pin LED1_ROJO_Pin LED1_VERDE_Pin LED1_AZUL_Pin */
-  GPIO_InitStruct.Pin = LED2_ROJO_Pin|LED2_VERDE_Pin|LED2_AZUL_Pin|LED3_ROJO_Pin
+  GPIO_InitStruct.Pin = LED2_VERDE_Pin|LED2_ROJO_Pin|LED2_AZUL_Pin|LED3_ROJO_Pin
                           |LED3_VERDE_Pin|LED3_AZUL_Pin|LED4_ROJO_Pin|LED4_VERDE_Pin
                           |LED4_AZUL_Pin|LED1_ROJO_Pin|LED1_VERDE_Pin|LED1_AZUL_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
@@ -329,8 +350,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : TM_DIO_Pin TM_CLK_Pin */
-  GPIO_InitStruct.Pin = TM_DIO_Pin|TM_CLK_Pin;
+  /*Configure GPIO pins : TM_DIO_Pin TM_CLK_Pin TM_DIO_CRONO_Pin TM_CLK_CRONO_Pin */
+  GPIO_InitStruct.Pin = TM_DIO_Pin|TM_CLK_Pin|TM_DIO_CRONO_Pin|TM_CLK_CRONO_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

@@ -13,7 +13,7 @@
 #include "main.h"
 #include "clave.h"
 #include "ledRGB.h"
-
+#include "temp.h"
 extern uint8_t digitos_display[4];
 
 //INTERRUPCIONES BOTONES
@@ -117,22 +117,32 @@ void escribir_ranking(void){ //SIN HACER
 void actualizar_estados(void) {
 
 	//FUERA DEL SWITCH EL ON/OFF PARA EVALUAR SIEMPRE
+	static uint32_t ultimo_tick_onoff_estado = 0;
 	if (flag_boton_onoff)
-	    	{
-	    	    flag_boton_onoff = false;
+	{
+		uint32_t ahora = HAL_GetTick();
+		flag_boton_onoff = false;
+		if ((ahora - ultimo_tick_onoff_estado) >= 300U)
+		{
+			ultimo_tick_onoff_estado = ahora;
+			if (estado_actual ==ESTADO_APAGADO){
+				estado_actual=ESTADO_ESPERA;
+				flag_boton_start = false;
+				flag_boton_validar = false;
+			}
+			else
+			{
+				estado_actual= ESTADO_APAGADO;
+				tiempo_final(); //detiene contador y se gurada el tiempo
+				apagar_leds();
+				flag_boton_validar = false;
+				flag_boton_start = false;
+			}
+			return;
+		}
 
-	    	    if (estado_actual ==ESTADO_APAGADO)
-	    	        estado_actual=ESTADO_ESPERA;
-	    	    else
-	    	    {
-	    	    	estado_actual= ESTADO_APAGADO;
-	    	    	tiempo_final(); //detiene contador y se gurada el tiempo
-	    	    	apagar_leds();
-	    	    	flag_boton_validar = false;
-	    	    	flag_boton_start = false;
-	    	    }
-	    	    return;
-	    	}
+	}
+
 
     switch(estado_actual) {
 
@@ -171,6 +181,9 @@ void actualizar_estados(void) {
     	  memcpy(jugador, digitos_display, sizeof(jugador));
           if (validar_clave(clave,jugador)){
         	  finalizar_partida();
+        	  flag_boton_start = 0;
+        	  flag_boton_validar = 0;
+        	  tiempo_final();
               estado_actual=ESTADO_RANKING;
           }
           else
