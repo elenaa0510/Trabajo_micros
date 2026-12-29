@@ -24,8 +24,8 @@ void generar_clave(uint8_t clave[4]) {
 }
 
 
-uint8_t validar_clave(uint8_t clave_correcta[4],uint8_t usuario[4]){
-	logica_frio_caliente(clave_correcta, usuario);
+uint8_t validar_clave(uint8_t clave_correcta[4],uint8_t usuario[4], uint16_t *puntos_led){
+	*puntos_led= logica_frio_caliente(clave_correcta, usuario);
 	uint8_t aciertos = 0;
 	for (int i=0;i<4;i++)
 	{

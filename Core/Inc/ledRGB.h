@@ -16,7 +16,7 @@ void color_templado(uint8_t num_led); //morao
 void color_frio(uint8_t num_led); //azul
 
 //funcion para el funcionamineto de los 4 leds
-void logica_frio_caliente(const uint8_t correcto[4], const uint8_t usuario[4]);
+uint16_t logica_frio_caliente(const uint8_t correcto[4], const uint8_t usuario[4]);
 
 
 //funcion para apagarlos

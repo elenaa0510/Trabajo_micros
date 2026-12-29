@@ -143,8 +143,9 @@ void color_frio(uint8_t num_led)
 }
 
 
-void logica_frio_caliente(const uint8_t correcto[4], const uint8_t usuario[4])
+uint16_t logica_frio_caliente(const uint8_t correcto[4], const uint8_t usuario[4])
 {
+	uint16_t puntos = 0;
 	for (int i=0;i<4;i++)
 	{
 		int posiciones;
@@ -153,20 +154,24 @@ void logica_frio_caliente(const uint8_t correcto[4], const uint8_t usuario[4])
 
 	switch (posiciones)
 		{
-		case 0://llamar led correcto(verde) se quemo
+		case 0://llamar led correcto(verde)
 			color_correcto(i);
+			puntos += 100;
 			break;
 		case 1: //llamar led caliente (rojo)
 			color_caliente(i);
+			puntos += 60;
 			break;
-		case 2: //llamar led templado (naranja)
+		case 2: //llamar led templado (morado)
 			color_templado(i);
+			puntos += 20;
 			break;
-		default: //llamar led frio(azul
+		default: //llamar led frio (azul)
 			color_frio(i);
 			break;
 		}
 	}
+	 return puntos;
 }
 
 void apagar_leds(void)

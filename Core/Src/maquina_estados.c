@@ -15,6 +15,8 @@
 #include "ledRGB.h"
 #include "temp.h"
 #include "zumbador.h"
+#include "puntuacion.h"
+
 extern uint8_t digitos_display[4];
 
 //INTERRUPCIONES BOTONES
@@ -86,6 +88,12 @@ static EstadoJuego estado_actual = ESTADO_APAGADO;
 static uint32_t n_intentos = 0;
 static bool semilla_inicializada = false;
 
+
+static uint32_t numeroPartida=0;//variable necesaria para el ranking
+uint8_t resultadoPartida = 0;//define si hubo o no victoria en la partida
+uint32_t puntuacionFinal = 0;//acumula la puntuacionFinal de cada partida
+
+
 //FUNCIONES DE CORDINACION
 void iniciar_partida(void){
 	if (!semilla_inicializada) {
@@ -96,9 +104,15 @@ void iniciar_partida(void){
 	flag_boton_validar=0;
 	apagar_leds();//apaga leds al iniciar una partida por si se quedaron encendidos
 	n_intentos=0;
-	iniciar_tiempo();
-	generar_clave(clave);
 	zumbador_inicio();//suena musica de inicio de partida
+	resultadoPartida = 0;
+	puntuacionFinal = 0;
+	iniciar_tiempo();
+	numeroPartida++;//se incrementa cada vez que se genera una clave nueva
+	puntuacion_iniciar_partida(tiempo_restante_ms());
+	generar_clave(clave);
+
+
 }
 
 void sumar_intento(void){
@@ -110,13 +124,16 @@ void finalizar_partida(void){
 	apagar_leds();//apaga los leds rgb cuando finaliza una partida
 }
 
-void escribir_ranking(void){ //SIN HACER
+void escribir_ranking(void){
+	//declarar variables que se envian por blutooth
+	char mensaje[] = "RESULTADO";//mensaje que recibe la aplicacion
 	uint32_t tiempo = obtener_tiempo_final();  //para obtener el tiempo final y poder guardarlo en  el ranking
+
 }
 
 
 
-void actualizar_estados(void) {
+void actualizar_estados(void){
 
 	//FUERA DEL SWITCH EL ON/OFF PARA EVALUAR SIEMPRE
 	static uint32_t ultimo_tick_onoff_estado = 0;
@@ -168,7 +185,9 @@ void actualizar_estados(void) {
           if (tiempo_agotado()) {
         	 tiempo_final();
         	 apagar_leds();
-             estado_actual=ESTADO_DERROTA;
+        	 puntuacionFinal = puntuacion_calcular_final(0,0);//cuando pierde por falta de tiempo se debe sacar puntuacion
+        	 resultadoPartida = 0;
+        	 estado_actual=ESTADO_DERROTA;
              flag_boton_validar=false;
           }
           else if (flag_boton_validar) {
@@ -179,19 +198,28 @@ void actualizar_estados(void) {
           break;
 
       case ESTADO_VALIDAR:
+      {
     	  //jugador leido por los pot
     	  memcpy(jugador, digitos_display, sizeof(jugador));
-          if (validar_clave(clave,jugador)){
+
+    	  //logica de la puntuacion
+    	  uint16_t puntosIntento = 0;
+    	  resultadoPartida=validar_clave(clave,jugador,&puntosIntento);
+    	  puntuacion_registrar_intento(puntosIntento, resultadoPartida);//cada vez que se valide, se guardan los puntos de la partida
+
+    	  if (resultadoPartida){
         	  finalizar_partida();
         	  flag_boton_start = 0;
         	  flag_boton_validar = 0;
         	  tiempo_final();
+        	  puntuacionFinal = puntuacion_calcular_final(1U, tiempo_restante_ms());//una vez que gana calculamos toda la puntuacion
               estado_actual=ESTADO_RANKING;
           }
           else
               //SI FALLA SE SIGUE JUGANDO
               estado_actual=ESTADO_JUGANDO;
            break;
+      }
 
       case ESTADO_RANKING:
        	  escribir_ranking();
@@ -203,6 +231,7 @@ void actualizar_estados(void) {
         if (flag_boton_start) {
           estado_actual=ESTADO_INICIALIZAR;
           flag_boton_start=false;
+
          }
         break;
     }
