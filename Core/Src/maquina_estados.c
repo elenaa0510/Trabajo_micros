@@ -14,6 +14,7 @@
 #include "clave.h"
 #include "ledRGB.h"
 #include "temp.h"
+#include "zumbador.h"
 extern uint8_t digitos_display[4];
 
 //INTERRUPCIONES BOTONES
@@ -97,6 +98,7 @@ void iniciar_partida(void){
 	n_intentos=0;
 	iniciar_tiempo();
 	generar_clave(clave);
+	zumbador_inicio();//suena musica de inicio de partida
 }
 
 void sumar_intento(void){

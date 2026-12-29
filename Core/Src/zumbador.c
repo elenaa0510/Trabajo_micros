@@ -21,12 +21,17 @@ static void suena_zumbador(uint32_t semiperiodo_ms, uint32_t ciclos)//recibe los
 
 void zumbador_correcto(void)//cuando los numeros coinciden
 {
-    suena_zumbador(1, 100);
+    suena_zumbador(1, 300);
     HAL_Delay(150);
 
 }
 void zumbador_incorrecto(void)//cuando algun numero no coincide
 {
-	suena_zumbador(2,150);
+	suena_zumbador(8,50);
+	HAL_Delay(150);
+}
+void zumbador_inicio(void)//cuando se inicia la partida
+{
+	suena_zumbador(2,50);
 	HAL_Delay(150);
 }
