@@ -98,7 +98,21 @@ uint32_t puntuacionFinal = 0;//acumula la puntuacionFinal de cada partida
 static bool resultadoDerrotaEnviado = false;//para poder actualizar bien el ranking en derrota
 
 //FUNCIONES DE CORDINACION
+static void escribir_inicio_partida(void)
+{
+	//para enviar el inicio de la partida a la aplicacion del telefono
+    char mensaje[32];
+
+    int longitud = snprintf(mensaje, sizeof(mensaje),"INICIO;%lu\n",(unsigned long)numeroPartida);
+
+    if (longitud > 0 && longitud < (int)sizeof(mensaje))
+    {
+        HAL_UART_Transmit(&huart2,(uint8_t *)mensaje,(uint16_t)longitud,1000U);
+    }
+}
+
 void iniciar_partida(void){
+
 	if (!semilla_inicializada) {
 	        srand(HAL_GetTick());
 	        semilla_inicializada = true;
@@ -115,6 +129,7 @@ void iniciar_partida(void){
 	resultadoDerrotaEnviado = false;//preparamos cada nueva partida
 	puntuacion_iniciar_partida(tiempo_restante_ms());
 	generar_clave(clave);
+	escribir_inicio_partida();
 
 
 }
@@ -135,7 +150,7 @@ void escribir_ranking(void){
 	uint32_t tiempo = obtener_tiempo_final();  //para obtener el tiempo final y poder guardarlo en  el ranking
 
 	//construir la cadena de caracteres con todos los datos
-	 int longitud = snprintf(mensaje, sizeof(mensaje), "RESULTADO;%lu;%u;%lu;%lu\r\n", (unsigned long)numeroPartida, (unsigned int)resultadoPartida, (unsigned long)puntuacionFinal, (unsigned long)(tiempo / 1000U));
+	 int longitud = snprintf(mensaje, sizeof(mensaje),"RESULTADO;%lu;%u;%lu;%lu\n", (unsigned long)numeroPartida, (unsigned int)resultadoPartida, (unsigned long)puntuacionFinal, (unsigned long)(tiempo / 1000U));
 
 	 //enviar por UART2 al modulo
 	  if (longitud > 0 && longitud < (int)sizeof(mensaje))
