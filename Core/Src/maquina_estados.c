@@ -9,6 +9,7 @@
 #include <stdlib.h> // Necesario para srand()
 #include <string.h>
 #include <temp.h>
+#include <stdio.h>
 #include "maquina_estados.h"
 #include "main.h"
 #include "clave.h"
@@ -18,6 +19,7 @@
 #include "puntuacion.h"
 
 extern uint8_t digitos_display[4];
+extern UART_HandleTypeDef huart2;
 
 //INTERRUPCIONES BOTONES
 volatile uint8_t flag_boton_validar = 0;
@@ -93,6 +95,7 @@ static uint32_t numeroPartida=0;//variable necesaria para el ranking
 uint8_t resultadoPartida = 0;//define si hubo o no victoria en la partida
 uint32_t puntuacionFinal = 0;//acumula la puntuacionFinal de cada partida
 
+static bool resultadoDerrotaEnviado = false;//para poder actualizar bien el ranking en derrota
 
 //FUNCIONES DE CORDINACION
 void iniciar_partida(void){
@@ -109,6 +112,7 @@ void iniciar_partida(void){
 	puntuacionFinal = 0;
 	iniciar_tiempo();
 	numeroPartida++;//se incrementa cada vez que se genera una clave nueva
+	resultadoDerrotaEnviado = false;//preparamos cada nueva partida
 	puntuacion_iniciar_partida(tiempo_restante_ms());
 	generar_clave(clave);
 
@@ -125,13 +129,20 @@ void finalizar_partida(void){
 }
 
 void escribir_ranking(void){
-	//declarar variables que se envian por blutooth
-	char mensaje[] = "RESULTADO";//mensaje que recibe la aplicacion
+
+	//variables para transmitir por bluetooth
+	char mensaje[64];
 	uint32_t tiempo = obtener_tiempo_final();  //para obtener el tiempo final y poder guardarlo en  el ranking
 
+	//construir la cadena de caracteres con todos los datos
+	 int longitud = snprintf(mensaje, sizeof(mensaje), "RESULTADO;%lu;%u;%lu;%lu\r\n", (unsigned long)numeroPartida, (unsigned int)resultadoPartida, (unsigned long)puntuacionFinal, (unsigned long)(tiempo / 1000U));
+
+	 //enviar por UART2 al modulo
+	  if (longitud > 0 && longitud < (int)sizeof(mensaje))
+	    {
+	        HAL_UART_Transmit(&huart2, (uint8_t *)mensaje, (uint16_t)longitud, 1000U);
+	    }
 }
-
-
 
 void actualizar_estados(void){
 
@@ -185,8 +196,10 @@ void actualizar_estados(void){
           if (tiempo_agotado()) {
         	 tiempo_final();
         	 apagar_leds();
-        	 puntuacionFinal = puntuacion_calcular_final(0,0);//cuando pierde por falta de tiempo se debe sacar puntuacion
         	 resultadoPartida = 0;
+
+        	 puntuacionFinal = puntuacion_calcular_final(0,0);//cuando pierde por falta de tiempo se debe sacar puntuacion
+
         	 estado_actual=ESTADO_DERROTA;
              flag_boton_validar=false;
           }
@@ -227,7 +240,15 @@ void actualizar_estados(void){
     	  break;
 
       case ESTADO_DERROTA:
-       //ESCRIBIR MENSAJE PANTALLA
+
+    	  //Hace que se llame a la funcion para enviar el mensaje por UART
+    	  if (!resultadoDerrotaEnviado)//si tdv no se ha enviado el resultado al derrotar, que se envie ahora
+    	     {
+    	         escribir_ranking();
+
+    	         resultadoDerrotaEnviado = true;
+    	     }
+
         if (flag_boton_start) {
           estado_actual=ESTADO_INICIALIZAR;
           flag_boton_start=false;
